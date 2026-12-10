@@ -10,10 +10,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/admin/member")
 public class AdminMemberController {
 
-	@Autowired
-	AdminMemberService adminMemberService;
-	
 	final private String CLASS_NAME = "[AdminMemberController] ";
+	
+	// @Autowired
+	final private AdminMemberService adminMemberService;
+	
+	@Autowired
+	public AdminMemberController(AdminMemberService adminMemberService) {
+		this.adminMemberService = adminMemberService;
+	}
 	
 	/*
 	 * 회원 가입 양식

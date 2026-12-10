@@ -22,7 +22,6 @@ public class AdminMemberDto {
 		
 	public AdminMemberDto(String a_m_id, String a_m_pw, String a_m_name, String a_m_gender, String a_m_part,
 			String a_m_position, String a_m_mail, String a_m_phone) {
-		super();
 		this.a_m_id = a_m_id;
 		this.a_m_pw = a_m_pw;
 		this.a_m_name = a_m_name;
@@ -35,7 +34,6 @@ public class AdminMemberDto {
 
 
 	public AdminMemberDto(String a_m_id, String a_m_pw) {
-		super();
 		this.a_m_id = a_m_id;
 		this.a_m_pw = a_m_pw;
 	}
