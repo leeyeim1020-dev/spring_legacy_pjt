@@ -1,12 +1,14 @@
 package com.office.library.admin.member;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 public class AdminMemberService {
-	
+
 	final private String CLASS_NAME = "[AdminMemberService] ";
 	
 	final private AdminMemberDao adminMemberDao;
@@ -22,7 +24,6 @@ public class AdminMemberService {
 		this.passwordEncoder = passwordEncoder;
 	}
 	
-	
 	public int createAccountConfirm(AdminMemberDto adminMemberDto) {
 		System.out.println(CLASS_NAME.concat("createAccountConfirm()"));
 		
@@ -34,8 +35,8 @@ public class AdminMemberService {
 		// 회원 가입
 		if (!isMember) {
 			
-			String encodePassword = passwordEncoder.encode(adminMemberDto.getA_m_pw());
-			adminMemberDto.setA_m_pw(encodePassword);
+			String encodedPassword = passwordEncoder.encode(adminMemberDto.getA_m_pw());
+			adminMemberDto.setA_m_pw(encodedPassword);
 			
 			result = adminMemberDao.insertAdminAccount(adminMemberDto);
 			
@@ -54,6 +55,50 @@ public class AdminMemberService {
 			
 		}
 		
+	}
+
+	public String loginConfirm(AdminMemberDto adminMemberDto) {
+		System.out.println(CLASS_NAME.concat("loginConfirm()"));
+		
+		AdminMemberDto selectedAdminMemberDto = 
+				adminMemberDao.selectAdminByAMId(adminMemberDto.getA_m_id());
+		
+		if (selectedAdminMemberDto != null 
+				&&
+			passwordEncoder.matches(adminMemberDto.getA_m_pw(), selectedAdminMemberDto.getA_m_pw())) {
+			
+			System.out.println(CLASS_NAME.concat("LOGIN SUCCESS!!"));
+			
+			return selectedAdminMemberDto.getA_m_id();
+			
+		} else {
+			System.out.println(CLASS_NAME.concat("LOGIN FAIL!!"));
+			
+			return null;
+			
+		}
+			
+	}
+
+	public List<AdminMemberDto> listupAdmin() {
+		System.out.println(CLASS_NAME.concat("listupAdmin()"));
+		
+		return adminMemberDao.selectAdmins();
+		
+	}
+
+	public void setAdminApproval(int a_m_no) {
+		System.out.println(CLASS_NAME.concat("setAdminApproval()"));
+		
+		int result = adminMemberDao.updateAdminApproval(a_m_no);
+		
+		if (result > 0) {
+			System.out.println(CLASS_NAME.concat("ADMIN APPROVAL UPDATE SUCCESS!!"));
+			
+		} else {
+			System.out.println(CLASS_NAME.concat("ADMIN APPROVAL UPDATE FAIL!!"));
+			
+		}
 		
 	}
 
