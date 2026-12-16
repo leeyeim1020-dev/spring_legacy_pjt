@@ -8,11 +8,10 @@ section {
 }
 
 #section_wrap div.word {
-	width: 1024px;
+	width:1024px;
 	margin: 0 auto;
 	text-align: center;
 }
-
 
 #section_wrap div.login,
 #section_wrap div.others {
@@ -22,10 +21,10 @@ section {
 }
 
 #section_wrap div.login a,
-#section_wrap div.others a{
+#section_wrap div.others a {
 	display: inline-block;
 	width: 200px;
 	padding: 10px 0;
-	border-top: 1px solid #elelel;
-	border-bottom: 1px solid #elelel;
+	border-top: 1px solid #e1e1e1;
+	border-bottom: 1px solid #e1e1e1;
 }

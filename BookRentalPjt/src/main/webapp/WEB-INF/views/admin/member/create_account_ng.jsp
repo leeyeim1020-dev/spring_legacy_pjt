@@ -11,7 +11,6 @@
 
 <link href="<c:url value='/resources/css/admin/create_account_result.css' />" rel="stylesheet" type="text/css">
 
-
 </head>
 <body>
 
@@ -22,10 +21,10 @@
 	<section>
 		<div id="section_wrap">
 			<div class="word">
-				<h3>CREATE ACCOUNT SUCCESS!!</h3>
-			</div>					
-						
-			<div class="login">
+				<h3>CREATE ACCOUNT FAIL!!</h3>
+			</div>
+
+			<div class="others">
 				<a href="<c:url value='/admin/member/createAccountForm'/>">create account</a>
 				<a href="<c:url value='/admin/member/loginForm'/>">login</a>
 			</div>

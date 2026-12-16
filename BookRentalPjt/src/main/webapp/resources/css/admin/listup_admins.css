@@ -13,13 +13,13 @@ section {
 	text-align: center;
 }
 
-#section_wrap div.admin.list {
+#section_wrap div.admin_list {
 	width: 1100px;
 	margin: 0 auto;
 	text-align: center;
 }
 
-#section_wrap div.admin.list table {
+#section_wrap div.admin_list table {
 	width: 100%;
 	border-collapse: collapse;
 	font-size: .9em;
@@ -44,8 +44,8 @@ section {
 	width: 200px;
 }
 
-#section_wrap div.admin.list table thead tr th {
-	border: 1px solid #elelel;
+#section_wrap div.admin_list table thead tr th {
+	border: 1px solid #e1e1e1;
 	padding: 10px 3px;
 	text-align: center;
 	color: #fff;
@@ -53,7 +53,7 @@ section {
 }
 
 #section_wrap div.admin_list table tbody tr td {
-	border: 1px solid #elelel;
+	border: 1px solid #e1e1e1;
 	padding: 10px 3px;
 	text-align: center;
 }
@@ -75,6 +75,3 @@ section {
 #section_wrap div.admin_list table tbody tr td a:hover {
 	background-color: #dedede;
 }
-
-
-

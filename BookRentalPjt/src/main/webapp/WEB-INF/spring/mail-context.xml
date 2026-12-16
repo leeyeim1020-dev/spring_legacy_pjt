@@ -6,16 +6,16 @@
        https://www.springframework.org/schema/beans/spring-beans.xsd">
        
        <bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
-       		
+       		 		 
        		<property name="host" value="smtp.gmail.com" />
        		<property name="port" value="587" />
-       		<property name="username" value="leeyieim1020@gmail.com" />
-       		<property name="password" value="nwdktsyavlzrszwl" />
+       		<property name="username" value="leeyeim1020@gmail.com" />
+       		<property name="password" value="otukenzbkttikyjm" />
        		<property name="javaMailProperties">
-       			<props>
-       				<prop key="mail.smtp.auth">true</prop>
-       				<prop key="mail.smtp.starttls.enable">true</prop>
-       			</props>
+				<props>
+					<prop key="mail.smtp.auth">true</prop>
+					<prop key="mail.smtp.starttls.enable">true</prop>
+				</props>       		
        		</property>
        		
        </bean>
